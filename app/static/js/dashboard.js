@@ -86,9 +86,14 @@
     const st = d.stats, rc = d.recent;
     const name = d.user_name ? `, ${d.user_name}` : "";
 
+    const modelName = String(d.ai.model || "GPT-OSS 120B")
+      .replace(/^openai\//i, "")
+      .replace(/^gpt-oss-120b$/i, "GPT-OSS 120B");
+    const aiLabel = "Groq / " + modelName;
+
     root.append(h("div", { class: "welcome" },
       h("div", {}, h("h2", { text: "Welcome to MAEVON" + name }), h("p", { text: "Your personal knowledge workspace." })),
-      d.ai.configured ? h("span", { class: "badge ok" }, h("i", { class: "dot" }), "AI connected · " + d.ai.model)
+      d.ai.configured ? h("span", { class: "badge ok" }, h("i", { class: "dot" }), "AI connected · " + aiLabel)
         : h("a", { class: "badge warn", href: "#/settings/ai" }, h("i", { class: "dot" }), "Add a Groq API key to enable AI answers")));
 
     if (st.documents_failed) root.append(h("div", { class: "alert warn", style: "margin-bottom:16px" }, icon("alert"), h("div", { class: "grow" }, `${M.plural(st.documents_failed, "document")} couldn't be processed. `, h("a", { href: "#/library" }, "Review in Knowledge Library"))));
@@ -142,7 +147,7 @@
         h("dt", {}, "Passages"), h("dd", {}, st.chunks.toLocaleString()),
         h("dt", {}, "Storage"), h("dd", {}, M.fmtSize(st.storage_bytes)),
         h("dt", {}, "Ready"), h("dd", {}, `${st.documents_ready} of ${st.documents}`),
-        h("dt", {}, "Language model"), h("dd", {}, d.ai.configured ? d.ai.model : "Not connected"),
+        h("dt", {}, "Language model"), h("dd", {}, d.ai.configured ? aiLabel : "Not connected"),
         h("dt", {}, "Searches"), h("dd", {}, st.searches_total)),
       h("div", { class: "row", style: "margin-top:16px" }, h("a", { class: "btn sm", href: "#/settings/knowledge" }, "Tune retrieval")));
     root.append(h("div", { class: "grid", style: "grid-template-columns:minmax(0,2fr) minmax(0,1fr)" },
