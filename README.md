@@ -2,7 +2,7 @@ MAEVON
 
 Personal AI Knowledge & Research Assistant
 
-Your knowledge. Organized, searchable, and intelligent.
+Your knowledge. Organized, searchable and intelligent.
 
 MAEVON is an AI-powered knowledge assistant that transforms personal documents into a searchable knowledge workspace. It combines document processing, semantic search, evidence-based research and AI conversations to help users find, understand and work with information more effectively.
 
@@ -100,8 +100,6 @@ The default upload limit is 25 MB per file. API credentials are intended to rema
 
 7. Installation
 
-Requirements: Python 3.10 or newer. Python 3.13 is the tested version.
-
 On Windows:
 
 install.bat
@@ -124,7 +122,6 @@ Current limitations:
 - Hosted local storage requires persistent infrastructure.
 - Scanned PDFs and OCR are not supported.
 - Hashed n-gram retrieval is not equivalent to contextual neural embeddings.
-- Python 3.14 compatibility remains unverified.
 
 Public multi-user deployment requires additional authentication, authorization, data isolation and secure storage.
 
