@@ -1,0 +1,7 @@
+# Fallback used by install.bat only if the pinned versions in requirements.txt can't be installed
+# (for example on a very new Python release). Newer compatible versions are accepted.
+Flask>=3.0
+numpy>=1.26
+pypdf>=4.0
+python-docx>=1.1
+requests>=2.31
