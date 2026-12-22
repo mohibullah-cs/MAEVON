@@ -1,7 +1,6 @@
 # MAEVON
 
-**A personal AI knowledge assistant.** Upload your documents, organize them, search by meaning, run
-evidence-based research and chat with an assistant that answers from *your* files and cites its sources.
+**A personal AI knowledge assistant.** Upload your documents, organize them, search by meaning, run evidence-based research and chat with an assistant that answers from *your* files and cites its sources.
 
 *Created by Mohib Ullah.*
 
@@ -32,7 +31,7 @@ evidence-based research and chat with an assistant that answers from *your* file
 
 ## 3. Project structure
 
-```
+```text
 MAEVON/
   run.py                  start the app (used by run.bat)
   install.bat / run.bat   Windows installer and launcher
@@ -54,18 +53,16 @@ MAEVON/
 
 ## 4. Python requirements
 
-Python **3.10 or newer**. The packages are listed in `requirements.txt`. The test suite was run on
-**Python 3.13**; see *Known limitations* about Python 3.14.
+Python **3.10 or newer**. The packages are listed in `requirements.txt`. The test suite was run on **Python 3.13**; see *Known limitations* about Python 3.14.
 
 ## 5. Installation (Windows)
 
-1. Install Python from <https://www.python.org/downloads/>. On the first screen tick **"Add python.exe to PATH"**.
+1. Install Python from https://www.python.org/downloads/. On the first screen tick **"Add python.exe to PATH"**.
 2. Unzip MAEVON to a simple folder such as `C:\MAEVON` (avoid OneDrive and read-only folders).
 3. Double-click **`install.bat`**. It creates a private virtual environment (`.venv`), installs the packages, creates `.env` and runs a self-check. Nothing is installed globally.
-4. Double-click **`run.bat`**. Your browser opens at <http://127.0.0.1:5000>.
+4. Double-click **`run.bat`**. Your browser opens at http://127.0.0.1:5000.
 
-Using VS Code instead: open the folder, then in the terminal run `install.bat`, and start with `run.bat`
-(or `.venv\Scripts\python run.py`). Select `.venv\Scripts\python.exe` as the interpreter.
+Using VS Code instead: open the folder, then in the terminal run `install.bat`, and start with `run.bat` (or `.venv\Scripts\python run.py`). Select `.venv\Scripts\python.exe` as the interpreter.
 
 ## 6. Environment configuration
 
@@ -81,7 +78,7 @@ Using VS Code instead: open the folder, then in the terminal run `install.bat`, 
 
 ## 7. Groq API key
 
-1. Create a free key at <https://console.groq.com/keys>.
+1. Create a free key at https://console.groq.com/keys.
 2. Either open **Settings, AI configuration** and paste it there, or put it after `GROQ_API_KEY=` in `.env`.
 3. Press **Test connection**. If the default model is retired, press **Load models** and pick another; model names are never hard-wired.
 
